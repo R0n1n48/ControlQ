@@ -1,5 +1,7 @@
 import { KeyRound, ShieldCheck, Workflow } from "lucide-react";
+import { ConnectorSettingsClient } from "@/components/connector-settings-client";
 import { Panel } from "@/components/panel";
+import { getConnectorStatuses } from "@/lib/connectors";
 
 const items = [
   {
@@ -13,14 +15,16 @@ const items = [
     icon: KeyRound,
   },
   {
-    title: "Future connectors",
+    title: "Project connectors",
     detail:
-      "CricketQ, AthletiQ, Stripe, and OpenAI connectors are intentionally placeholders.",
+      "CricketQ and AthletiQ use server-only Supabase service-role connectors.",
     icon: Workflow,
   },
 ];
 
-export default function SettingsPage() {
+export default async function SettingsPage() {
+  const connectorStatuses = await getConnectorStatuses();
+
   return (
     <div className="space-y-6">
       <div>
@@ -46,6 +50,8 @@ export default function SettingsPage() {
           );
         })}
       </div>
+
+      <ConnectorSettingsClient initialStatuses={connectorStatuses} />
     </div>
   );
 }

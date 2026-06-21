@@ -30,16 +30,33 @@ npm run dev
 Set these values in `.env.local`:
 
 ```bash
+# ControlQ admin database and auth
 NEXT_PUBLIC_SUPABASE_URL=
 NEXT_PUBLIC_SUPABASE_ANON_KEY=
 SUPABASE_SERVICE_ROLE_KEY=
+
+# External app connectors
+CRICKETQ_SUPABASE_URL=
+CRICKETQ_SUPABASE_SERVICE_ROLE_KEY=
+CRICKETQ_PUBLIC_URL=https://cricketq.app
+ATHLETIQ_SUPABASE_URL=
+ATHLETIQ_SUPABASE_SERVICE_ROLE_KEY=
+ATHLETIQ_PUBLIC_URL=https://athletiq.app
+
+# Future prompt testing
 OPENAI_API_KEY=
 OPENAI_REPORT_MODEL=gpt-5
 ```
 
 If the Supabase environment variables are not set, ControlQ runs in demo mode with local sample data. Demo writes update client state but do not persist.
 
-`SUPABASE_SERVICE_ROLE_KEY` is used only on the server after admin validation. Never expose it to the browser or prefix it with `NEXT_PUBLIC_`.
+All service-role keys are used only on the server after ControlQ admin validation. Never expose them to the browser or prefix them with `NEXT_PUBLIC_`.
+
+ControlQ uses three Supabase connections:
+
+- ControlQ Supabase: admin login, ControlQ tables, audit logs, mirrored app users
+- CricketQ Supabase: external connector used to read CricketQ Auth users
+- AthletiQ Supabase: external connector used to read AthletiQ Auth users
 
 ## Supabase Setup
 
@@ -72,6 +89,8 @@ npm run supabase:check
 For this app, `npm run supabase:seed` uses `SUPABASE_SERVICE_ROLE_KEY` from `.env.local` to seed the two managed apps and CricketQ settings after the migration exists.
 `npm run supabase:bootstrap-admin -- email@example.com owner` promotes an existing Supabase Auth user into `controlq_admins`.
 
+After CricketQ and AthletiQ connector env vars are set, use Settings -> Live App Connectors to check each project and sync external Auth users into ControlQ's `app_users` table.
+
 ## Scripts
 
 ```bash
@@ -86,4 +105,4 @@ npm run supabase:bootstrap-admin -- owner@company.com owner
 
 ## Notes
 
-ControlQ manages its own database first. It does not mutate CricketQ or AthletiQ production tables. Future sync jobs/connectors should be added behind dedicated service modules for each external system.
+ControlQ stores its own admin state and audit logs, and it reads CricketQ/AthletiQ through server-side connectors. The current connector sync mirrors external Supabase Auth users into ControlQ; it does not mutate CricketQ or AthletiQ production tables.

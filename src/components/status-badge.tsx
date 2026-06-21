@@ -13,6 +13,8 @@ const toneMap: Record<string, string> = {
   local: "border-zinc-200 bg-zinc-100 text-zinc-600",
   live: "border-emerald-200 bg-emerald-50 text-emerald-700",
   test: "border-sky-200 bg-sky-50 text-sky-700",
+  connected: "border-emerald-200 bg-emerald-50 text-emerald-700",
+  "not connected": "border-rose-200 bg-rose-50 text-rose-700",
 };
 
 export function StatusBadge({
