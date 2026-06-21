@@ -65,10 +65,12 @@ supabase login
 supabase link --project-ref YOUR_PROJECT_REF
 supabase db push
 npm run supabase:seed
+npm run supabase:bootstrap-admin -- owner@company.com owner
 npm run supabase:check
 ```
 
 For this app, `npm run supabase:seed` uses `SUPABASE_SERVICE_ROLE_KEY` from `.env.local` to seed the two managed apps and CricketQ settings after the migration exists.
+`npm run supabase:bootstrap-admin -- email@example.com owner` promotes an existing Supabase Auth user into `controlq_admins`.
 
 ## Scripts
 
@@ -79,6 +81,7 @@ npm run lint
 npm run typecheck
 npm run supabase:check
 npm run supabase:seed
+npm run supabase:bootstrap-admin -- owner@company.com owner
 ```
 
 ## Notes

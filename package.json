@@ -9,7 +9,8 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "supabase:check": "node scripts/check-supabase.mjs",
-    "supabase:seed": "node scripts/seed-controlq.mjs"
+    "supabase:seed": "node scripts/seed-controlq.mjs",
+    "supabase:bootstrap-admin": "node scripts/bootstrap-admin.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.0",
